@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Detector</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0f172a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .box {
+      background-color: #020617;
+      width: 360px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px #38bdf8;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      resize: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background-color: #38bdf8;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background-color: #020617;
+      min-height: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h3>🧠 Mood Detector</h3>
+
+    <textarea id="text" placeholder="Type how you feel..."></textarea>
+
+    <button onclick="detectMood()">Detect Mood</button>
+
+    <div id="result" class="result">
+      Your mood will appear here.
+    </div>
+  </div>
+
+<script>
+function detectMood() {
+
+  var text = document.getElementById("text").value.toLowerCase().trim();
+  var result = document.getElementById("result");
+
+  if (text === "") {
+    result.innerHTML = "Please type something 🙂";
+    return;
+  }
+
+  var mood = "Neutral";
+  var category = "Neutral";
+  var message = "Thanks for sharing your thoughts.";
+  var advice = "Take a deep breath and keep going.";
+
+  if (text.includes("happy") || text.includes("good") || text.includes("great")) {
+    mood = "Happy";
+    category = "Positive";
+    message = "You seem happy.";
+    advice = "Enjoy this positive moment.";
+  }
+  else if (text.includes("sad") || text.includes("cry") || text.includes("down")) {
+    mood = "Sad";
+    category = "Negative";
+    message = "You seem sad.";
+    advice = "Try talking to someone you trust.";
+  }
+  else if (text.includes("angry") || text.includes("mad")) {
+    mood = "Angry";
+    category = "Negative";
+    message = "You seem angry.";
+    advice = "Pause and take slow breaths.";
+  }
+  else if (text.includes("stress") || text.includes("tired")) {
+    mood = "Stressed";
+    category = "Negative";
+    message = "You seem stressed.";
+    advice = "Take a short break and rest.";
+  }
+  else if (text.includes("excited") || text.includes("yay")) {
+    mood = "Excited";
+    category = "Positive";
+    message = "You seem excited.";
+    advice = "Use this energy positively.";
+  }
+  else if (text.includes("hungry")) {
+    mood = "Hungry";
+    category = "Neutral";
+    message = "You seem hungry.";
+    advice = "Have a healthy snack or meal.";
+  }
+  else if (text.includes("bored")) {
+    mood = "Bored";
+    category = "Neutral";
+    message = "You seem bored.";
+    advice = "Try doing something fun or new.";
+  }
+
+  result.innerHTML =
+    "<b>Mood:</b> " + mood + "<br>" +
+    "<b>Category:</b> " + category + "<br><br>" +
+    message + "<br>💡 " + advice;
+}
+</script>
+
+</body>
+</html>
